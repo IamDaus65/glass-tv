@@ -4,10 +4,8 @@ push:
 branches: [main]
 pull_request:
 workflow_dispatch:
-
 permissions:
 contents: read
-
 jobs:
 lists-and-tools:
 name: Lists, tools and docs
@@ -25,7 +23,6 @@ tools/venv/bin/pip install -q -r tools/requirements.txt
 env:
 CLEANYOURTV_STRICT: $`{{ github.event_name == 'push' && '1' || '' }}
 run: python3 -m unittest discover -s tests -v
-
 launcher:
 name: Launcher build and unit tests
 runs-on: ubuntu-latest
@@ -42,7 +39,7 @@ packages: platforms;android-34 build-tools;34.0.0
 - name: Unit tests and release build
 working-directory: launcher
 run: |
-chmod +x gradlew
+chmod +x gradlew 
 ./gradlew --no-daemon testReleaseUnitTest assembleRelease
 - name: The launcher stays small
 run: |
