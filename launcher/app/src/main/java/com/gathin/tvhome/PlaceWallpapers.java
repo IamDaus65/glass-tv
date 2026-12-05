@@ -125,7 +125,6 @@ final class PlaceWallpapers {
                 Log.i(TAG, "skipped, not Malaysia: " + place);
                 continue;
                 }
-                }
                 String base = String.format(Locale.ROOT, "%02d", n++);
                 write(new File(fresh, base + ".jpg"), jpg);
                 // One line each, so a stray newline in the text cannot be read back as a name:
