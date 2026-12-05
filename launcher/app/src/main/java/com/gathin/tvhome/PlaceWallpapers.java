@@ -121,9 +121,10 @@ final class PlaceWallpapers {
                 }
                 // Only somewhere: a picture whose caption names no country (fossils, say) is left out.
                 String[] named = nameAndCountry(place);
-                if (named[1].isEmpty()) {
-                    Log.i(TAG, "skipped, no country: " + place);
-                    continue;
+                if (!"Malaysia".equalsIgnoreCase(named[1])) {
+                Log.i(TAG, "skipped, not Malaysia: " + place);
+                continue;
+                }
                 }
                 String base = String.format(Locale.ROOT, "%02d", n++);
                 write(new File(fresh, base + ".jpg"), jpg);
